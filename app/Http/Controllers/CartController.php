@@ -10,6 +10,7 @@ use App\Models\Notification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class CartController extends Controller
@@ -25,9 +26,12 @@ class CartController extends Controller
             return $item->total;
         });
 
+        $hubs = \App\Models\ExchangeHub::active()->get();
+
         return Inertia::render('Buyer/Cart', [
             'cartItems' => $cartItems,
             'total' => $total,
+            'hubs' => $hubs,
         ]);
     }
 
@@ -99,6 +103,12 @@ class CartController extends Controller
     public function checkout(Request $request)
     {
         $user = Auth::user();
+        $request->validate([
+            'fulfillment_type' => 'required|in:seller_delivery,hub_exchange,main_shop_exchange',
+            'hub_id' => 'required_if:fulfillment_type,hub_exchange|exists:exchange_hubs,id',
+            'payment_method' => 'nullable|string',
+        ]);
+
         $cartItems = Cart::with('product')
             ->where('user_id', $user->id)
             ->get();
@@ -107,12 +117,29 @@ class CartController extends Controller
             return back()->withErrors(['cart' => 'Cart is empty']);
         }
 
-        DB::transaction(function () use ($user, $cartItems) {
+        DB::transaction(function () use ($user, $cartItems, $request) {
             foreach ($cartItems as $item) {
                 $product = $item->product;
                 
-                // Calculate amount
-                $amount = $item->total;
+                // Calculate delivery fee
+                $deliveryFee = 0;
+                if ($request->fulfillment_type === 'seller_delivery') {
+                    $deliveryFee = $product->delivery_fee;
+                } elseif ($request->fulfillment_type === 'hub_exchange' || $request->fulfillment_type === 'main_shop_exchange') {
+                    if ($request->fulfillment_type === 'main_shop_exchange') {
+                        $hub = \App\Models\ExchangeHub::mainShop()->active()->first();
+                        $hubId = $hub->id ?? null;
+                        $deliveryFee = $hub->hub_fee ?? 50; // Default if not found
+                    } else {
+                        $hub = \App\Models\ExchangeHub::findOrFail($request->hub_id);
+                        $hubId = $hub->id;
+                        $deliveryFee = $hub->hub_fee;
+                    }
+                }
+
+                // Calculate product amount
+                $productAmount = $item->total;
+                $totalAmount = $productAmount + $deliveryFee;
 
                 // Create order
                 $order = Order::create([
@@ -122,11 +149,17 @@ class CartController extends Controller
                     'product_id' => $product->id,
                     'type' => $item->type,
                     'quantity' => $item->quantity,
-                    'amount' => $amount,
+                    'amount' => $totalAmount,
                     'deposit' => $item->type === 'rent' ? $product->deposit : 0,
+                    'delivery_fee' => $deliveryFee,
+                    'fulfillment_type' => $request->fulfillment_type,
+                    'hub_id' => $hubId ?? null,
+                    'seller_qr_hash' => Str::random(32),
+                    'buyer_qr_hash' => Str::random(32),
                     'start_date' => $item->start_date,
                     'end_date' => $item->end_date,
                     'status' => 'pending',
+                    'payment_method' => $request->payment_method,
                 ]);
 
                 // Update stock

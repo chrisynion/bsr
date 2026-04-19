@@ -20,6 +20,7 @@ class ProductController extends Controller
             'rent_price' => 'nullable|numeric|min:0',
             'rent_unit' => 'nullable|string|max:20',
             'deposit' => 'nullable|numeric|min:0',
+            'delivery_fee' => 'nullable|numeric|min:0',
             'location' => 'nullable|string|max:255',
             'stock' => 'required|integer|min:0',
             'low_stock_threshold' => 'nullable|integer|min:0',
@@ -38,6 +39,7 @@ class ProductController extends Controller
             'rent_price' => $request->rent_price,
             'rent_unit' => $request->rent_unit ?? '/day',
             'deposit' => $request->deposit ?? 0,
+            'delivery_fee' => $request->delivery_fee ?? 0,
             'location' => $request->location,
             'stock' => $request->stock,
             'low_stock_threshold' => $request->low_stock_threshold ?? 3,
@@ -62,6 +64,7 @@ class ProductController extends Controller
             'type' => 'sometimes|in:buy,rent,both',
             'buy_price' => 'nullable|numeric|min:0',
             'rent_price' => 'nullable|numeric|min:0',
+            'delivery_fee' => 'nullable|numeric|min:0',
             'location' => 'nullable|string|max:255',
             'stock' => 'sometimes|integer|min:0',
             'low_stock_threshold' => 'nullable|integer|min:0',
@@ -71,7 +74,7 @@ class ProductController extends Controller
 
         $product->update($request->only([
             'title', 'description', 'category', 'type',
-            'buy_price', 'rent_price', 'location', 'stock',
+            'buy_price', 'rent_price', 'delivery_fee', 'location', 'stock',
             'low_stock_threshold', 'status', 'images'
         ]));
 

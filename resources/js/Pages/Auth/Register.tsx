@@ -80,7 +80,8 @@ export default function Register() {
                 </div>
 
                 <div className="mt-4">
-                    <InputLabel htmlFor="role" value="I want to" />
+                    <InputLabel htmlFor="role" value="Start my journey as" />
+                    <p className="text-xs text-gray-500 mt-1 mb-2 italic">You will be able to switch between Buyer and Seller modes anytime after registration.</p>
 
                     <div className="mt-2 space-y-2">
                         <label className="flex items-center">
@@ -93,7 +94,7 @@ export default function Register() {
                                 className="mr-3 h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"
                             />
                             <span className="text-sm text-gray-700">
-                                <strong>Buy/Rent products</strong> - Browse and purchase items from sellers
+                                <strong>Buyer</strong> - I want to browse products to buy or rent.
                             </span>
                         </label>
                         <label className="flex items-center">
@@ -106,7 +107,7 @@ export default function Register() {
                                 className="mr-3 h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"
                             />
                             <span className="text-sm text-gray-700">
-                                <strong>Sell/Rent products</strong> - List and manage your own products
+                                <strong>Seller</strong> - I want to list products for sale or rent.
                             </span>
                         </label>
                     </div>

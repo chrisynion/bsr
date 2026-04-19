@@ -30,6 +30,8 @@ class User extends Authenticatable
         'bank_account_name',
         'bank_account_number',
         'preferences',
+        'is_hub_partner',
+        'is_admin',
     ];
 
     protected $hidden = [
@@ -45,10 +47,23 @@ class User extends Authenticatable
             'can_buy' => 'boolean',
             'can_sell' => 'boolean',
             'preferences' => 'array',
+            'is_hub_partner' => 'boolean',
+            'is_admin' => 'boolean',
         ];
     }
 
+    // Helpers
+    public function isAdmin(): bool
+    {
+        return $this->is_admin;
+    }
+
     // Relationships
+    public function hubs(): HasMany
+    {
+        return $this->hasMany(ExchangeHub::class, 'manager_id');
+    }
+
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'seller_id');

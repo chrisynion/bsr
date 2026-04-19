@@ -45,8 +45,8 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'role' => $request->role,
-            'can_buy' => $request->role === 'buyer',
-            'can_sell' => $request->role === 'seller',
+            'can_buy' => true,
+            'can_sell' => true,
             'current_mode' => $request->role,
         ]);
 

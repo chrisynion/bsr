@@ -168,6 +168,7 @@ class LegacyDataSeeder extends Seeder
             'bank_account_name' => 'John Admin',
             'bank_account_number' => '9876543210',
             'preferences' => json_encode(['notifications' => true, 'marketing' => true]),
+            'is_admin' => true,
             'created_at' => '2026-03-16 09:00:00',
             'updated_at' => now(),
         ]);

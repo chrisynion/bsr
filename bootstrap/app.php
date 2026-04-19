@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'admin' => \App\Http\Middleware\IsAdmin::class,
+            'hub' => \App\Http\Middleware\IsHubPartner::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

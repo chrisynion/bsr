@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import SellerLayout from '@/Layouts/SellerLayout';
 import { Order, PaginatedData } from '@/types';
+import { QRCodeSVG } from 'qrcode.react';
 
 interface Props {
     orders: PaginatedData<Order>;
@@ -77,6 +78,15 @@ export default function Orders({ orders, filters }: Props) {
                                     <td className="px-6 py-4">
                                         <div className="text-sm font-medium text-gray-900">#{order.order_number}</div>
                                         <div className="text-xs text-gray-500">{new Date(order.created_at).toLocaleDateString()}</div>
+                                        
+                                        {(order.fulfillment_type === 'hub_exchange' || order.fulfillment_type === 'main_shop_exchange') && order.status === 'pending' && order.seller_qr_hash && (
+                                            <div className="mt-2 p-2 bg-slate-50 border border-slate-200 rounded text-center inline-block">
+                                                <p className="text-[10px] font-bold text-amber-700 uppercase mb-1">Hub Drop-off QR</p>
+                                                <div className="bg-white p-1 inline-block rounded">
+                                                    <QRCodeSVG value={order.seller_qr_hash} size={64} />
+                                                </div>
+                                            </div>
+                                        )}
                                     </td>
                                     <td className="px-6 py-4 text-sm text-gray-900">{order.buyer?.name || 'N/A'}</td>
                                     <td className="px-6 py-4">

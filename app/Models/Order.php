@@ -28,6 +28,11 @@ class Order extends Model
         'status',
         'payment_method',
         'payment_status',
+        'fulfillment_type',
+        'hub_id',
+        'delivery_fee',
+        'seller_qr_hash',
+        'buyer_qr_hash',
     ];
 
     protected function casts(): array
@@ -35,6 +40,7 @@ class Order extends Model
         return [
             'amount' => 'decimal:2',
             'deposit' => 'decimal:2',
+            'delivery_fee' => 'decimal:2',
             'start_date' => 'date',
             'end_date' => 'date',
             'return_date' => 'date',
@@ -57,6 +63,11 @@ class Order extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function exchangeHub(): BelongsTo
+    {
+        return $this->belongsTo(ExchangeHub::class, 'hub_id');
     }
 
     public function review(): HasOne

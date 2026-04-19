@@ -1,0 +1,489 @@
+{
+  "_AdminLayout-bylJ0NI7.js": {
+    "file": "assets/AdminLayout-bylJ0NI7.js",
+    "name": "AdminLayout",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_ApplicationLogo-BVOYl_Gb.js": {
+    "file": "assets/ApplicationLogo-BVOYl_Gb.js",
+    "name": "ApplicationLogo",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_BuyerLayout-CXLVT01U.js": {
+    "file": "assets/BuyerLayout-CXLVT01U.js",
+    "name": "BuyerLayout",
+    "imports": [
+      "resources/js/app.tsx",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "_GuestLayout-DNqFaGw8.js": {
+    "file": "assets/GuestLayout-DNqFaGw8.js",
+    "name": "GuestLayout",
+    "imports": [
+      "resources/js/app.tsx",
+      "_ApplicationLogo-BVOYl_Gb.js"
+    ]
+  },
+  "_HubLayout-B6aeWvkG.js": {
+    "file": "assets/HubLayout-B6aeWvkG.js",
+    "name": "HubLayout",
+    "imports": [
+      "resources/js/app.tsx",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "_InputError-DkmFC9uv.js": {
+    "file": "assets/InputError-DkmFC9uv.js",
+    "name": "InputError",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_InputLabel-BQ5UhdSw.js": {
+    "file": "assets/InputLabel-BQ5UhdSw.js",
+    "name": "InputLabel",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_PrimaryButton-BvGQvsMg.js": {
+    "file": "assets/PrimaryButton-BvGQvsMg.js",
+    "name": "PrimaryButton",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_RoleSwitcher-CQgEnsdd.js": {
+    "file": "assets/RoleSwitcher-CQgEnsdd.js",
+    "name": "RoleSwitcher",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_SecondaryButton-BlgYOhB9.js": {
+    "file": "assets/SecondaryButton-BlgYOhB9.js",
+    "name": "SecondaryButton",
+    "imports": [
+      "resources/js/app.tsx",
+      "_transition-CmQ84fhE.js"
+    ]
+  },
+  "_SellerLayout-BO7I7bQ6.js": {
+    "file": "assets/SellerLayout-BO7I7bQ6.js",
+    "name": "SellerLayout",
+    "imports": [
+      "resources/js/app.tsx",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "_index-BzYcHIxI.js": {
+    "file": "assets/index-BzYcHIxI.js",
+    "name": "index",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_transition-CmQ84fhE.js": {
+    "file": "assets/transition-CmQ84fhE.js",
+    "name": "transition",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Admin/Dashboard.tsx": {
+    "file": "assets/Dashboard-EfhxE76K.js",
+    "name": "Dashboard",
+    "src": "resources/js/Pages/Admin/Dashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AdminLayout-bylJ0NI7.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Hubs.tsx": {
+    "file": "assets/Hubs-DKi5iOb3.js",
+    "name": "Hubs",
+    "src": "resources/js/Pages/Admin/Hubs.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AdminLayout-bylJ0NI7.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Users.tsx": {
+    "file": "assets/Users-9bomp6PO.js",
+    "name": "Users",
+    "src": "resources/js/Pages/Admin/Users.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AdminLayout-bylJ0NI7.js",
+      "_SecondaryButton-BlgYOhB9.js",
+      "_InputError-DkmFC9uv.js",
+      "_InputLabel-BQ5UhdSw.js",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_transition-CmQ84fhE.js"
+    ]
+  },
+  "resources/js/Pages/Auth/ConfirmPassword.tsx": {
+    "file": "assets/ConfirmPassword-C4_XfIU3.js",
+    "name": "ConfirmPassword",
+    "src": "resources/js/Pages/Auth/ConfirmPassword.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_InputError-DkmFC9uv.js",
+      "_InputLabel-BQ5UhdSw.js",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_GuestLayout-DNqFaGw8.js",
+      "_ApplicationLogo-BVOYl_Gb.js"
+    ]
+  },
+  "resources/js/Pages/Auth/ForgotPassword.tsx": {
+    "file": "assets/ForgotPassword-BlhyDYA5.js",
+    "name": "ForgotPassword",
+    "src": "resources/js/Pages/Auth/ForgotPassword.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_InputError-DkmFC9uv.js",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_GuestLayout-DNqFaGw8.js",
+      "_ApplicationLogo-BVOYl_Gb.js"
+    ]
+  },
+  "resources/js/Pages/Auth/Login.tsx": {
+    "file": "assets/Login-BnHgF-CF.js",
+    "name": "Login",
+    "src": "resources/js/Pages/Auth/Login.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_InputError-DkmFC9uv.js",
+      "_InputLabel-BQ5UhdSw.js",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_GuestLayout-DNqFaGw8.js",
+      "_ApplicationLogo-BVOYl_Gb.js"
+    ]
+  },
+  "resources/js/Pages/Auth/Register.tsx": {
+    "file": "assets/Register-Bxavg2QI.js",
+    "name": "Register",
+    "src": "resources/js/Pages/Auth/Register.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_InputError-DkmFC9uv.js",
+      "_InputLabel-BQ5UhdSw.js",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_GuestLayout-DNqFaGw8.js",
+      "_ApplicationLogo-BVOYl_Gb.js"
+    ]
+  },
+  "resources/js/Pages/Auth/ResetPassword.tsx": {
+    "file": "assets/ResetPassword-Dz6YlwVK.js",
+    "name": "ResetPassword",
+    "src": "resources/js/Pages/Auth/ResetPassword.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_InputError-DkmFC9uv.js",
+      "_InputLabel-BQ5UhdSw.js",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_GuestLayout-DNqFaGw8.js",
+      "_ApplicationLogo-BVOYl_Gb.js"
+    ]
+  },
+  "resources/js/Pages/Auth/VerifyEmail.tsx": {
+    "file": "assets/VerifyEmail-D5KRH1mX.js",
+    "name": "VerifyEmail",
+    "src": "resources/js/Pages/Auth/VerifyEmail.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_GuestLayout-DNqFaGw8.js",
+      "_ApplicationLogo-BVOYl_Gb.js"
+    ]
+  },
+  "resources/js/Pages/Buyer/Cart.tsx": {
+    "file": "assets/Cart-BLOHvmOo.js",
+    "name": "Cart",
+    "src": "resources/js/Pages/Buyer/Cart.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_BuyerLayout-CXLVT01U.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Buyer/Marketplace.tsx": {
+    "file": "assets/Marketplace-TZaHtWM3.js",
+    "name": "Marketplace",
+    "src": "resources/js/Pages/Buyer/Marketplace.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_BuyerLayout-CXLVT01U.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Buyer/Messages.tsx": {
+    "file": "assets/Messages-BKJolhS6.js",
+    "name": "Messages",
+    "src": "resources/js/Pages/Buyer/Messages.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_BuyerLayout-CXLVT01U.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Buyer/Orders.tsx": {
+    "file": "assets/Orders-DwVVCq-D.js",
+    "name": "Orders",
+    "src": "resources/js/Pages/Buyer/Orders.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_BuyerLayout-CXLVT01U.js",
+      "_index-BzYcHIxI.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Buyer/ProductDetail.tsx": {
+    "file": "assets/ProductDetail-DYf6OzRg.js",
+    "name": "ProductDetail",
+    "src": "resources/js/Pages/Buyer/ProductDetail.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_BuyerLayout-CXLVT01U.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Buyer/Saved.tsx": {
+    "file": "assets/Saved-O7YBPp7_.js",
+    "name": "Saved",
+    "src": "resources/js/Pages/Buyer/Saved.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_BuyerLayout-CXLVT01U.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Dashboard.tsx": {
+    "file": "assets/Dashboard-BULQ1qW5.js",
+    "name": "Dashboard",
+    "src": "resources/js/Pages/Dashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_ApplicationLogo-BVOYl_Gb.js",
+      "_transition-CmQ84fhE.js"
+    ]
+  },
+  "resources/js/Pages/Hub/Dashboard.tsx": {
+    "file": "assets/Dashboard-Cvip3TUv.js",
+    "name": "Dashboard",
+    "src": "resources/js/Pages/Hub/Dashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_HubLayout-B6aeWvkG.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Hub/Scan.tsx": {
+    "file": "assets/Scan-Ke4vaghq.js",
+    "name": "Scan",
+    "src": "resources/js/Pages/Hub/Scan.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_HubLayout-B6aeWvkG.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Edit.tsx": {
+    "file": "assets/Edit-B3F34gBX.js",
+    "name": "Edit",
+    "src": "resources/js/Pages/Profile/Edit.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_BuyerLayout-CXLVT01U.js",
+      "_SellerLayout-BO7I7bQ6.js",
+      "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx",
+      "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx",
+      "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx",
+      "_RoleSwitcher-CQgEnsdd.js",
+      "_InputError-DkmFC9uv.js",
+      "_InputLabel-BQ5UhdSw.js",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_transition-CmQ84fhE.js",
+      "_SecondaryButton-BlgYOhB9.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx": {
+    "file": "assets/DeleteUserForm-DljOw948.js",
+    "name": "DeleteUserForm",
+    "src": "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_InputError-DkmFC9uv.js",
+      "_InputLabel-BQ5UhdSw.js",
+      "_SecondaryButton-BlgYOhB9.js",
+      "_transition-CmQ84fhE.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx": {
+    "file": "assets/UpdatePasswordForm-D9yKwTzR.js",
+    "name": "UpdatePasswordForm",
+    "src": "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_InputError-DkmFC9uv.js",
+      "_InputLabel-BQ5UhdSw.js",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_transition-CmQ84fhE.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx": {
+    "file": "assets/UpdateProfileInformationForm-C_A0d8W2.js",
+    "name": "UpdateProfileInformationForm",
+    "src": "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_InputError-DkmFC9uv.js",
+      "_InputLabel-BQ5UhdSw.js",
+      "_PrimaryButton-BvGQvsMg.js",
+      "_transition-CmQ84fhE.js"
+    ]
+  },
+  "resources/js/Pages/Seller/Dashboard.tsx": {
+    "file": "assets/Dashboard-BK2elxv9.js",
+    "name": "Dashboard",
+    "src": "resources/js/Pages/Seller/Dashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_SellerLayout-BO7I7bQ6.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Seller/Inventory.tsx": {
+    "file": "assets/Inventory-DvNvC0Xd.js",
+    "name": "Inventory",
+    "src": "resources/js/Pages/Seller/Inventory.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_SellerLayout-BO7I7bQ6.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Seller/Messages.tsx": {
+    "file": "assets/Messages-Bl2MQE5D.js",
+    "name": "Messages",
+    "src": "resources/js/Pages/Seller/Messages.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_SellerLayout-BO7I7bQ6.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Seller/Orders.tsx": {
+    "file": "assets/Orders-DebAFohi.js",
+    "name": "Orders",
+    "src": "resources/js/Pages/Seller/Orders.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_SellerLayout-BO7I7bQ6.js",
+      "_index-BzYcHIxI.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Seller/Payments.tsx": {
+    "file": "assets/Payments-C_R-TXre.js",
+    "name": "Payments",
+    "src": "resources/js/Pages/Seller/Payments.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_SellerLayout-BO7I7bQ6.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Seller/Reports.tsx": {
+    "file": "assets/Reports-TxuQJ_pT.js",
+    "name": "Reports",
+    "src": "resources/js/Pages/Seller/Reports.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_SellerLayout-BO7I7bQ6.js",
+      "_RoleSwitcher-CQgEnsdd.js"
+    ]
+  },
+  "resources/js/Pages/Welcome.tsx": {
+    "file": "assets/Welcome-B7_qkl3B.js",
+    "name": "Welcome",
+    "src": "resources/js/Pages/Welcome.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/app.tsx": {
+    "file": "assets/app-iFDg-Pns.js",
+    "name": "app",
+    "src": "resources/js/app.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/Pages/Admin/Dashboard.tsx",
+      "resources/js/Pages/Admin/Hubs.tsx",
+      "resources/js/Pages/Admin/Users.tsx",
+      "resources/js/Pages/Auth/ConfirmPassword.tsx",
+      "resources/js/Pages/Auth/ForgotPassword.tsx",
+      "resources/js/Pages/Auth/Login.tsx",
+      "resources/js/Pages/Auth/Register.tsx",
+      "resources/js/Pages/Auth/ResetPassword.tsx",
+      "resources/js/Pages/Auth/VerifyEmail.tsx",
+      "resources/js/Pages/Buyer/Cart.tsx",
+      "resources/js/Pages/Buyer/Marketplace.tsx",
+      "resources/js/Pages/Buyer/Messages.tsx",
+      "resources/js/Pages/Buyer/Orders.tsx",
+      "resources/js/Pages/Buyer/ProductDetail.tsx",
+      "resources/js/Pages/Buyer/Saved.tsx",
+      "resources/js/Pages/Dashboard.tsx",
+      "resources/js/Pages/Hub/Dashboard.tsx",
+      "resources/js/Pages/Hub/Scan.tsx",
+      "resources/js/Pages/Profile/Edit.tsx",
+      "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx",
+      "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx",
+      "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx",
+      "resources/js/Pages/Seller/Dashboard.tsx",
+      "resources/js/Pages/Seller/Inventory.tsx",
+      "resources/js/Pages/Seller/Messages.tsx",
+      "resources/js/Pages/Seller/Orders.tsx",
+      "resources/js/Pages/Seller/Payments.tsx",
+      "resources/js/Pages/Seller/Reports.tsx",
+      "resources/js/Pages/Welcome.tsx"
+    ],
+    "css": [
+      "assets/app-DtMUqn9R.css"
+    ]
+  }
+}

@@ -1,13 +1,21 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import BuyerLayout from '@/Layouts/BuyerLayout';
-import { CartItem } from '@/types';
+import { CartItem, ExchangeHub } from '@/types';
+import { useState } from 'react';
 
 interface Props {
     cartItems: CartItem[];
     total: number;
+    hubs: ExchangeHub[];
 }
 
-export default function Cart({ cartItems, total }: Props) {
+export default function Cart({ cartItems, total, hubs }: Props) {
+    const { data, setData, post, processing } = useForm({
+        fulfillment_type: 'seller_delivery',
+        hub_id: '',
+        payment_method: 'GCash',
+    });
+
     const updateQuantity = (cartId: number, quantity: number) => {
         router.patch(route('buyer.cart.update', cartId), { quantity });
     };
@@ -17,8 +25,17 @@ export default function Cart({ cartItems, total }: Props) {
     };
 
     const checkout = () => {
-        router.post(route('buyer.cart.checkout'));
+        post(route('buyer.cart.checkout'));
     };
+
+    const selectedHub = hubs.find(h => h.id.toString() === data.hub_id);
+    const mainShop = hubs.find(h => h.is_main_shop);
+    
+    const deliveryFee = data.fulfillment_type === 'seller_delivery' 
+        ? (cartItems[0]?.product?.delivery_fee || 0) 
+        : (data.fulfillment_type === 'main_shop_exchange' 
+            ? (mainShop?.hub_fee || 50) 
+            : (selectedHub?.hub_fee || 0));
 
     return (
         <BuyerLayout cartCount={cartItems.length}>
@@ -73,17 +90,108 @@ export default function Cart({ cartItems, total }: Props) {
                             </div>
                         ))}
 
-                        {/* Summary */}
-                        <div className="bg-white rounded-lg shadow-sm p-6">
-                            <div className="flex justify-between items-center mb-4">
-                                <span className="text-gray-600">Subtotal ({cartItems.length} items)</span>
-                                <span className="text-xl font-bold text-gray-900">₱{total.toLocaleString()}</span>
+                        {/* Fulfillment Section */}
+                        <div className="bg-white rounded-lg shadow-sm p-6 mb-4">
+                            <h2 className="text-lg font-semibold mb-4 text-gray-900 border-b pb-2">Delivery & Fulfillment</h2>
+                            
+                            <div className="space-y-4">
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <button 
+                                        type="button"
+                                        onClick={() => setData('fulfillment_type', 'seller_delivery')}
+                                        className={`p-4 border rounded-lg text-left transition-all ${data.fulfillment_type === 'seller_delivery' ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600' : 'border-gray-200 hover:border-gray-300'}`}
+                                    >
+                                        <div className="font-bold">Seller Delivery</div>
+                                        <div className="text-xs text-gray-500">Delivered directly to you</div>
+                                        <div className="mt-2 text-indigo-700 font-semibold">₱{(cartItems[0]?.product?.delivery_fee || 0).toLocaleString()}</div>
+                                    </button>
+
+                                    {mainShop && (
+                                        <button 
+                                            type="button"
+                                            onClick={() => setData('fulfillment_type', 'main_shop_exchange')}
+                                            className={`p-4 border rounded-lg text-left transition-all ${data.fulfillment_type === 'main_shop_exchange' ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600' : 'border-gray-200 hover:border-gray-300'}`}
+                                        >
+                                            <div className="font-bold">Main Shop Pickup</div>
+                                            <div className="text-xs text-gray-500">Safe exchange at our store</div>
+                                            <div className="mt-2 text-indigo-700 font-semibold">₱{(mainShop.hub_fee).toLocaleString()}</div>
+                                        </button>
+                                    )}
+
+                                    <button 
+                                        type="button"
+                                        onClick={() => setData('fulfillment_type', 'hub_exchange')}
+                                        className={`p-4 border rounded-lg text-left transition-all ${data.fulfillment_type === 'hub_exchange' ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600' : 'border-gray-200 hover:border-gray-300'}`}
+                                    >
+                                        <div className="font-bold">Partner Hub</div>
+                                        <div className="text-xs text-gray-500">Pick up at a partner location</div>
+                                        <div className="mt-2 text-indigo-700 font-semibold">Varies</div>
+                                    </button>
+                                </div>
+
+                                {data.fulfillment_type === 'hub_exchange' && (
+                                    <div className="mt-4 p-4 bg-gray-50 rounded-lg animate-in fade-in slide-in-from-top-2">
+                                        <label className="block text-sm font-medium text-gray-700 mb-2">Select a Partner Hub</label>
+                                        <select 
+                                            value={data.hub_id}
+                                            onChange={(e) => setData('hub_id', e.target.value)}
+                                            className="w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                                        >
+                                            <option value="">-- Choose a Hub --</option>
+                                            {hubs.filter(h => !h.is_main_shop).map(hub => (
+                                                <option key={hub.id} value={hub.id.toString()}>
+                                                    {hub.name} (₱{hub.hub_fee.toLocaleString()} fee)
+                                                </option>
+                                            ))}
+                                        </select>
+                                        {selectedHub && <p className="mt-2 text-xs text-gray-500 italic">{selectedHub.address}</p>}
+                                    </div>
+                                )}
                             </div>
-                            <button onClick={checkout} className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
-                                Proceed to Checkout
+                        </div>
+
+                        {/* Summary */}
+                        <div className="bg-white rounded-lg shadow-sm p-6 sticky bottom-4">
+                            <div className="space-y-2 mb-4">
+                                <div className="flex justify-between items-center">
+                                    <span className="text-gray-600">Items Subtotal ({cartItems.length})</span>
+                                    <span className="font-medium">₱{total.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                    <span className="text-gray-600">Fulfillment Fee</span>
+                                    <span className="font-medium text-indigo-600">+ ₱{deliveryFee.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between items-center pt-2 border-t">
+                                    <span className="text-lg font-bold">Total Amount</span>
+                                    <span className="text-2xl font-black text-indigo-700">₱{(total + deliveryFee).toLocaleString()}</span>
+                                </div>
+                            </div>
+                            
+                            <div className="mb-4">
+                                <label className="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                                <div className="flex gap-2">
+                                    {['GCash', 'Maya', 'HitPay'].map(method => (
+                                        <button 
+                                            key={method}
+                                            type="button"
+                                            onClick={() => setData('payment_method', method)}
+                                            className={`flex-1 py-1 px-2 border rounded-md text-xs font-semibold ${data.payment_method === method ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-600 border-gray-200'}`}
+                                        >
+                                            {method}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <button 
+                                onClick={checkout} 
+                                disabled={processing || (data.fulfillment_type === 'hub_exchange' && !data.hub_id)}
+                                className="w-full bg-indigo-600 text-white py-3 rounded-lg font-bold shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-all disabled:opacity-50 disabled:shadow-none"
+                            >
+                                {processing ? 'Processing...' : `Pay & Place Order`}
                             </button>
-                            <Link href={route('buyer.marketplace')} className="block text-center text-indigo-600 mt-3 hover:text-indigo-800">
-                                Continue Shopping
+                            <Link href={route('buyer.marketplace')} className="block text-center text-sm text-gray-500 mt-4 hover:text-indigo-600">
+                                ← Continue Shopping
                             </Link>
                         </div>
                     </div>

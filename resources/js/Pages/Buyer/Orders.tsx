@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import BuyerLayout from '@/Layouts/BuyerLayout';
 import { Order, PaginatedData } from '@/types';
+import { QRCodeSVG } from 'qrcode.react';
 
 interface Props {
     orders: PaginatedData<Order>;
@@ -70,6 +71,17 @@ export default function Orders({ orders }: Props) {
                                     )}
                                 </div>
                             </div>
+                            
+                            {/* QR Code Verification for Hub Pickup */}
+                            {(order.fulfillment_type === 'hub_exchange' || order.fulfillment_type === 'main_shop_exchange') && order.buyer_qr_hash && order.status === 'at_hub' && (
+                                <div className="mt-4 p-6 bg-slate-50 rounded-xl border border-slate-200 flex flex-col items-center justify-center">
+                                    <p className="font-bold text-slate-800 mb-2">Item is ready! Present this QR code to the Hub staff.</p>
+                                    <div className="p-4 bg-white rounded-lg shadow-sm">
+                                        <QRCodeSVG value={order.buyer_qr_hash} size={150} level={"H"} />
+                                    </div>
+                                    <p className="text-xs text-slate-500 font-mono mt-2">{order.buyer_qr_hash.substring(0, 8)}...</p>
+                                </div>
+                            )}
 
                             <div className="mt-4 pt-4 border-t flex justify-between items-center">
                                 <p className="text-sm text-gray-500">Seller: {order.seller?.name || 'N/A'}</p>

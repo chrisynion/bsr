@@ -61,42 +61,48 @@ export default function RoleSwitcher({ user, className = '' }: RoleSwitcherProps
             </button>
 
             {/* Dropdown Menu */}
-            {isOpen && (user.can_buy && user.can_sell || !user.can_sell) && (
+            {isOpen && (
                 <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
                     <div className="py-1">
                         {/* Switch Options */}
-                        {user.can_buy && user.can_sell && (
-                            <>
-                                {user.current_mode !== 'buyer' && (
-                                    <button
-                                        onClick={() => handleSwitchRole('buyer')}
-                                        className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                                    >
-                                        <span className="mr-3">🛒</span>
-                                        Switch to Buyer Mode
-                                    </button>
-                                )}
-                                {user.current_mode !== 'seller' && (
-                                    <button
-                                        onClick={() => handleSwitchRole('seller')}
-                                        className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                                    >
-                                        <span className="mr-3">🏪</span>
-                                        Switch to Seller Mode
-                                    </button>
-                                )}
-                            </>
+                        {user.current_mode !== 'buyer' && (
+                            <button
+                                onClick={() => handleSwitchRole('buyer')}
+                                className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                            >
+                                <span className="mr-2">🛒</span>
+                                Switch to Buyer Mode
+                            </button>
+                        )}
+                        {user.current_mode !== 'seller' && (
+                            <button
+                                onClick={() => handleSwitchRole('seller')}
+                                className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                            >
+                                <span className="mr-2">🏪</span>
+                                Switch to Seller Mode
+                            </button>
                         )}
                         
-                        {/* Become Seller Option */}
-                        {user.can_buy && !user.can_sell && (
-                            <button
-                                onClick={handleBecomeSeller}
-                                className="flex items-center w-full px-4 py-2 text-sm text-green-700 hover:bg-green-50"
+                        {user.is_admin && (
+                            <Link
+                                href={route('admin.dashboard')}
+                                className="flex items-center w-full px-4 py-2 text-sm text-indigo-700 hover:bg-indigo-50 font-bold"
                             >
-                                <span className="mr-3">✨</span>
-                                Start Selling
-                            </button>
+                                <span className="mr-2">🛡️</span>
+                                Admin Panel
+                            </Link>
+                        )}
+                        
+                        {/* Hub Operations Link */}
+                        {user.is_hub_partner && (
+                            <Link
+                                href={route('hub.dashboard')}
+                                className="flex items-center w-full px-4 py-2 text-sm text-emerald-700 hover:bg-emerald-50 font-bold border-t border-gray-100"
+                            >
+                                <span className="mr-2">📍</span>
+                                Hub Operations
+                            </Link>
                         )}
                     </div>
                 </div>

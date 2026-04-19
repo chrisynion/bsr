@@ -115,4 +115,26 @@ Route::middleware('auth')->group(function () {
     })->name('become.seller');
 });
 
+// Admin routes
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\AdminController::class, 'dashboard'])->name('dashboard');
+    Route::get('/users', [\App\Http\Controllers\AdminController::class, 'users'])->name('users');
+    Route::patch('/users/{user}', [\App\Http\Controllers\AdminController::class, 'updateUser'])->name('users.update');
+    Route::get('/hubs', [\App\Http\Controllers\AdminController::class, 'hubs'])->name('hubs');
+    Route::patch('/users/{user}/toggle-partner', [\App\Http\Controllers\AdminController::class, 'togglePartner'])->name('users.toggle-partner');
+});
+
+// Hub Partner routes
+Route::middleware(['auth', 'hub'])->prefix('hub')->name('hub.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\HubController::class, 'dashboard'])->name('dashboard');
+    Route::get('/scan', [\App\Http\Controllers\HubController::class, 'scan'])->name('scan');
+    Route::get('/inbound', [\App\Http\Controllers\HubController::class, 'inbound'])->name('inbound');
+    Route::get('/outbound', [\App\Http\Controllers\HubController::class, 'outbound'])->name('outbound');
+    Route::get('/earnings', [\App\Http\Controllers\HubController::class, 'earnings'])->name('earnings');
+    
+    // QR API endpoints
+    Route::post('/verify-seller-dropoff', [\App\Http\Controllers\HubController::class, 'verifySellerDropoff'])->name('verify.seller');
+    Route::post('/verify-buyer-pickup', [\App\Http\Controllers\HubController::class, 'verifyBuyerPickup'])->name('verify.buyer');
+});
+
 require __DIR__.'/auth.php';

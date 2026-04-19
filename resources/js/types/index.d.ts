@@ -14,6 +14,8 @@ export interface User {
     business_name?: string;
     business_type?: string;
     business_address?: string;
+    is_hub_partner: boolean;
+    is_admin: boolean;
 }
 
 export interface Product {
@@ -28,6 +30,7 @@ export interface Product {
     rent_price?: number;
     rent_unit: string;
     deposit: number;
+    delivery_fee: number;
     location?: string;
     images: string[];
     stock: number;
@@ -66,9 +69,15 @@ export interface Order {
     start_date?: string;
     end_date?: string;
     return_date?: string;
-    status: 'pending' | 'confirmed' | 'completed' | 'cancelled';
+    status: 'pending' | 'confirmed' | 'at_hub' | 'completed' | 'cancelled';
     payment_status: 'pending' | 'paid' | 'refunded';
     returned: boolean;
+    fulfillment_type: 'seller_delivery' | 'hub_exchange' | 'main_shop_exchange';
+    hub_id?: number;
+    exchange_hub?: ExchangeHub;
+    delivery_fee: number;
+    seller_qr_hash?: string;
+    buyer_qr_hash?: string;
     created_at: string;
 }
 
@@ -107,6 +116,17 @@ export interface Review {
     review?: string;
     reply?: string;
     created_at: string;
+}
+
+export interface ExchangeHub {
+    id: number;
+    name: string;
+    address: string;
+    manager_id: number;
+    manager?: User;
+    hub_fee: number;
+    is_main_shop: boolean;
+    active: boolean;
 }
 
 export interface PaginatedData<T> {
