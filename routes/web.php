@@ -7,8 +7,21 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\InstallController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+
+// Installer Routes
+Route::prefix('install')->name('install.')->group(function () {
+    Route::get('/', [InstallController::class, 'welcome'])->name('welcome');
+    Route::get('/requirements', [InstallController::class, 'requirements'])->name('requirements');
+    Route::get('/permissions', [InstallController::class, 'permissions'])->name('permissions');
+    Route::get('/database', [InstallController::class, 'databaseForm'])->name('database');
+    Route::post('/database', [InstallController::class, 'saveDatabase'])->name('database.save');
+    Route::get('/setup', [InstallController::class, 'setupForm'])->name('setup');
+    Route::post('/setup', [InstallController::class, 'runSetup'])->name('setup.run');
+    Route::get('/complete', [InstallController::class, 'complete'])->name('complete');
+});
 
 // Landing page - redirect based on authentication status
 Route::get('/', function () {
